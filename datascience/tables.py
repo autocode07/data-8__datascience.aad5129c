@@ -4880,13 +4880,12 @@ class Table(collections.abc.MutableMapping):
             left = 0
             right = len(nums) - 1
             while left <= right:
-                mid = (left + right) // 2
                 if (nums[mid] == item):
                     return mid, np.insert(nums, mid, item)
                 elif (nums[mid] > item):
                     right = mid - 1
                 else:
-                    left = mid + 1
+                    pass
             return left, np.insert(nums, left, item)
 
         # Adding bins if shade_split = "new"
