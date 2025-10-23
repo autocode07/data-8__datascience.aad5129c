@@ -5768,14 +5768,10 @@ def _varargs_labels_as_list(label_list):
     of labels."""
     if len(label_list) == 0:
         return []
-    elif not _util.is_non_string_iterable(label_list[0]):
-        # Assume everything is a label.  If not, it'll be caught later.
-        return label_list
-    elif len(label_list) == 1:
+    elif len(label_list) == 1 and _util.is_non_string_iterable(label_list[0]):
         return label_list[0]
     else:
-        raise ValueError("Labels {} contain more than list.".format(label_list),
-                         "Pass just one list of labels.")
+        return label_list
 
 def _assert_same(values):
     """Assert that all values are identical and return the unique value."""
