@@ -5581,6 +5581,7 @@ class Table(collections.abc.MutableMapping):
 
 
     def boxplot(self, **vargs):
+        vargs['labels'] = columns.keys()
         """Plots a boxplot for the table.
 
         Every column must be numerical.
@@ -5615,17 +5616,16 @@ class Table(collections.abc.MutableMapping):
         >>> table.boxplot() # doctest: +SKIP
         <boxplot of test1 and boxplot of test2 side-by-side on the same figure>
         """
+
+        columns = self._columns.copy()
+        values = list(columns.values())
+        plt.boxplot(values, **vargs)
         # Check for non-numerical values and raise a ValueError if any found
         for col in self:
             if any(isinstance(cell, np.flexible) for cell in self[col]):
                 raise ValueError("The column '{0}' contains non-numerical "
                     "values. A histogram cannot be drawn for this table."
                     .format(col))
-
-        columns = self._columns.copy()
-        vargs['labels'] = columns.keys()
-        values = list(columns.values())
-        plt.boxplot(values, **vargs)
 
 
     ###########
