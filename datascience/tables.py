@@ -1335,9 +1335,38 @@ class Table(collections.abc.MutableMapping):
         hamburger     | 651
         veggie burger | 582
         """
-        exclude = _varargs_labels_as_list(column_or_columns)
-        return self.select([c for (i, c) in enumerate(self.labels)
-                            if i not in exclude and c not in exclude])
+        # Flatten the arguments to handle both individual items and lists
+        columns_to_drop = []
+        for arg in column_or_columns:
+            if isinstance(arg, (list, tuple)):
+                columns_to_drop.extend(arg)
+            else:
+                columns_to_drop.append(arg)
+    
+        # Convert column names to indices
+        indices_to_drop = set()
+        for col in columns_to_drop:
+            if isinstance(col, str):
+                # Convert column name to index
+                indices_to_drop.add(self._columns.index(col))
+            else:
+                # Assume it's already an index
+                indices_to_drop.add(col)
+    
+        # Create new table with remaining columns
+        new_columns = []
+        new_arrays = []
+    
+        for i, (column_name, array) in enumerate(zip(self._columns, self._arrays)):
+            if i not in indices_to_drop:
+                new_columns.append(column_name)
+                new_arrays.append(array)
+    
+        # Create and return new table
+        new_table = Table()
+        new_table._columns = new_columns
+        new_table._arrays = new_arrays
+        return new_table
 
     def where(self, column_or_label, value_or_predicate=None, other=None):
         """
