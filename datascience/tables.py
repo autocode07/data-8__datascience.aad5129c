@@ -5002,21 +5002,21 @@ class Table(collections.abc.MutableMapping):
             # Handles colors for shading, returns colors and boolean indicating if anything was shaded 
             left_end_ind = np.digitize(left_end, bins) - 1 if left_end is not None else len(bins)
             right_end_ind = np.digitize(right_end, bins) - 1 if right_end is not None else -1
-            if left_end is not None or right_end is not None:
+            if right_end is not None or left_end is not None:
                 if i >= 1: # Gold is reserved for shading
                     i += 1
                 shade_color = colors[1] 
-                bin_colors = [colors[i]] * (len(bins) - 1)
+                bin_colors = (len(bins) - 1) * [colors[i]]
                 if left_end == right_end:
                     return False, bin_colors
                 elif left_end is not None and right_end is None:
                     for shade_ind in range(left_end_ind, len(bin_colors)):
                         bin_colors[shade_ind] = shade_color
-                elif left_end is None and right_end is not None:
+                elif right_end is not None and left_end is None:
                     for shade_ind in range(right_end_ind + int(shade_split == "whole")):
                         bin_colors[shade_ind] = shade_color
                 elif left_end < right_end:
-                    for shade_ind in range(max(left_end_ind, 0), min(right_end_ind + int(shade_split == "whole"), len(bin_colors))):
+                    for shade_ind in range(max(left_end_ind, 0), min(int(shade_split == "whole") + right_end_ind, len(bin_colors))):
                         bin_colors[shade_ind] = shade_color
                 elif left_end > right_end:
                     for shade_ind in range(right_end_ind):
