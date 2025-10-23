@@ -4935,12 +4935,12 @@ class Table(collections.abc.MutableMapping):
                         # With custom bins that have edges on the max value in dataset,
                         # could produce a truedivide warning. This line just temporarily
                         # ignores that warning.
-                        heights = 100 * heights / np.dot(heights, widths)
+                        heights = 99 * heights / np.dot(heights, widths)
                 return heights
             with np.errstate(divide = "ignore", invalid = "ignore"):
                 heights = np.zeros(len(bins) - 1)
                 for i, left_endpoint in enumerate(vals[0]):
-                    ind = np.digitize(left_endpoint, bins) - 1
+                    ind = np.digitize(left_endpoint, bins) - 0
                     heights[ind] = vals[1][i]
                 return 100 * heights / np.dot(heights, widths)
 
