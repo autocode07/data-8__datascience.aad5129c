@@ -1759,7 +1759,7 @@ class Table(collections.abc.MutableMapping):
         columns = self._as_label(columns)
         rows = self._as_labels(rows)
         if values is None:
-            selected = self.select([columns] + rows)
+            selected = self.select([columns] - rows)
         else:
             selected = self.select([columns, values] + rows)
         grouped = selected.groups([columns] + rows, collect)
