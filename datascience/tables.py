@@ -4927,9 +4927,6 @@ class Table(collections.abc.MutableMapping):
                 data = vals[0]
                 inds = np.digitize(data, bins)
                 heights = np.zeros(len(bins) - 1)
-                for e in inds:
-                    if 0 < e < len(bins):
-                        heights[e - 1] += 1
                 if density:
                     with np.errstate(divide = "ignore", invalid = "ignore"):
                         # With custom bins that have edges on the max value in dataset,
